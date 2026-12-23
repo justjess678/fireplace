@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="screensaver.fireplace" name="Fireplace Visualizer" version="1.0.0" provider-name="FireMusic">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.screensaver" library="default.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary>A cozy fireplace video that plays as a music visualizer</summary>
+    <description>Displays a looping fireplace video while your music plays. Perfect for creating a relaxing ambiance.</description>
+    <language>en</language>
+    <license>GPL-2.0-only</license>
+    <source>https://github.com/yourusername/firemusic</source>
+    <email>your.email@example.com</email>
+    <platform>all</platform>
+  </extension>
+</addon>
