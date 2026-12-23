@@ -1,59 +1,46 @@
 import xbmc
-import xbmcgui
 import xbmcaddon
-import xbmcvfs
-import os
+import xbmcgui
 
-addon = xbmcaddon.Addon()
-addon_path = addon.getAddonInfo('path')
-addon_id = addon.getAddonInfo('id')
+CLOSE_ACTIONS = (
+    xbmcgui.ACTION_NAV_BACK,
+    xbmcgui.ACTION_PREVIOUS_MENU,
+    xbmcgui.ACTION_SELECT_ITEM,
+)
 
 
-class FireplaceScreensaver(xbmcgui.WindowXML):
-    def __init__(self, *args, **kwargs):
-        xbmcgui.WindowXML.__init__(self, *args, **kwargs)
-        self.player = xbmc.Player()
-        self.monitor = xbmc.Monitor()
-        self.video_path = None
-        self._setup_video()
+class ScreensaverMonitor(xbmc.Monitor):
+    def __init__(self, on_deactivated):
+        super().__init__()
+        self.on_deactivated = on_deactivated
 
-    def _setup_video(self):
-        video_path = addon.getSetting('video_path')
-        if video_path and xbmcvfs.exists(video_path):
-            self.video_path = video_path
-        else:
-            fallback = os.path.join(addon_path, 'resources', 'fireplace.mp4')
-            if xbmcvfs.exists(fallback):
-                self.video_path = fallback
-                xbmc.log(f'[{addon_id}] Using bundled fireplace video', xbmc.LOGINFO)
-            else:
-                xbmc.log(f'[{addon_id}] No video found', xbmc.LOGWARNING)
+    def onScreensaverDeactivated(self):
+        self.on_deactivated()
 
+
+class FireplaceWindow(xbmcgui.WindowXMLDialog):
     def onInit(self):
-        if self.video_path:
-            self.player.play(self.video_path)
-            xbmc.log(f'[{addon_id}] Starting fireplace video', xbmc.LOGINFO)
+        self.monitor = ScreensaverMonitor(self.close)
 
     def onAction(self, action):
-        if action in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU):
+        if action.getId() in CLOSE_ACTIONS:
             self.close()
 
-    def onFocus(self, control_id):
-        pass
 
-    def doModal(self):
-        try:
-            xbmcgui.WindowXML.doModal(self)
-        finally:
-            if self.player.isPlaying():
-                self.player.stop()
-
-
-def run_screensaver():
-    screensaver = FireplaceScreensaver('screensaver.xml', addon_path, 'Default', '1080i')
-    screensaver.doModal()
-    del screensaver
+def main():
+    launched_manually = not xbmc.getCondVisibility('System.ScreenSaverActive')
+    # Otherwise the user's screensaver would cover the fire after a few idle minutes.
+    if launched_manually:
+        xbmc.executebuiltin('InhibitScreensaver(true)')
+    try:
+        path = xbmcaddon.Addon().getAddonInfo('path')
+        window = FireplaceWindow('fireplace.xml', path, 'Default', '1080i')
+        window.doModal()
+        del window
+    finally:
+        if launched_manually:
+            xbmc.executebuiltin('InhibitScreensaver(false)')
 
 
 if __name__ == '__main__':
-    run_screensaver()
+    main()
