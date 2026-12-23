@@ -3,7 +3,7 @@
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
-  <extension point="xbmc.screensaver" library="default.py"/>
+  <extension point="xbmc.screensaver" library="default.py" start="run_screensaver"/>
   <extension point="xbmc.addon.metadata">
     <summary>A cozy fireplace video that plays as a music visualizer</summary>
     <description>Displays a looping fireplace video while your music plays. Perfect for creating a relaxing ambiance.</description>
