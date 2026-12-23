@@ -9,7 +9,7 @@
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">A looping fireplace to go with your music</summary>
-    <description lang="en_GB">Shows a full-screen looping fireplace while your music keeps playing. Use it as a screensaver or launch it directly. Fire video by IslandHopper X on Pexels: https://www.pexels.com/video/a-fire-is-burning-in-a-fireplace-with-a-black-background-26583810/</description>
+    <description lang="en_GB">Shows a full-screen looping fireplace while your music keeps playing. Use it as a screensaver or launch it directly. Fire video by IslandHopper X on Pexels: https://www.pexels.com/video/a-fire-is-burning-in-a-fireplace-with-a-black-background-26583810/ The GPL-2.0 licence covers the code only; images and animations made from the video remain under the Pexels licence.</description>
     <platform>all</platform>
     <license>GPL-2.0-only</license>
     <assets>
