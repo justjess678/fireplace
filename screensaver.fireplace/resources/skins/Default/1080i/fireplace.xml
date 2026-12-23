@@ -6,8 +6,21 @@
             <top>0</top>
             <width>1920</width>
             <height>1080</height>
-            <aspectratio>scale</aspectratio>
-            <texture>fireplace.gif</texture>
+            <texture>background.jpg</texture>
+        </control>
+        <control type="image">
+            <left>640</left>
+            <top>0</top>
+            <width>1024</width>
+            <height>512</height>
+            <texture>flames.gif</texture>
+        </control>
+        <control type="image">
+            <left>640</left>
+            <top>640</top>
+            <width>800</width>
+            <height>192</height>
+            <texture>embers.gif</texture>
         </control>
     </controls>
 </window>

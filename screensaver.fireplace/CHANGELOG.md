@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- New fire footage, shown in 1080p
+
 ## 1.1.0
 - First installable version: fixed the add-on manifest
 - Fire is now an animated loop, so music keeps playing
