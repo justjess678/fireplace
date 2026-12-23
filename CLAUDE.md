@@ -1,7 +1,7 @@
 # Fireplace Kodi add-on
 
 - `screensaver.fireplace/`: the add-on. The folder name must equal the `id` in `addon.xml`.
-- `source/fireplace.mp4`: full-length source video, not shipped.
+- `source/fireplace.mp4`: full-length source video, not shipped and not tracked by git.
 - `build.sh [start-second]`: regenerates the GIF loop, icon and fanart, then builds `screensaver.fireplace-<version>.zip`.
 
 ## Constraints

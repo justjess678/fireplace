@@ -17,4 +17,4 @@ It does not appear in Kodi's music visualisation list: those add-ons must be com
 
 ## Change the video
 
-Replace `source/fireplace.mp4` and run `./build.sh [start-second]`. The loop is 6 seconds long.
+The source video is not stored in git. Put yours at `source/fireplace.mp4` and run `./build.sh [start-second]`. The loop is 6 seconds long.
